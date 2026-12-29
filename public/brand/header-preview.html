@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیش‌نمایش هدر متنی برند مستر شاپ | MR-SHOPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #16302B;
+      --emerald-deep: #102420;
+      --burgundy: #5C1A1B;
+      --gold: #B09362;
+      --gold-soft: #C9B186;
+      --ivory: #FAF8F5;
+      --charcoal: #111111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+    body {
+      background: #EFECE6;
+      color: var(--charcoal);
+      font-family: 'Vazirmatn', sans-serif;
+      padding: 40px 24px 80px;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .intro {
+      border-right: 3px solid var(--gold);
+      padding-right: 16px;
+      margin-bottom: 36px;
+    }
+    .intro h1 { font-size: 22px; font-weight: 700; color: var(--emerald); }
+    .intro p { font-size: 14px; color: #4A4A4A; margin-top: 4px; }
+
+    .label {
+      display: inline-block;
+      background: var(--emerald);
+      color: var(--gold-soft);
+      font-size: 12px;
+      padding: 6px 14px;
+      letter-spacing: 0.02em;
+      margin-bottom: 0;
+    }
+
+    .variant { margin-bottom: 44px; border: 1px solid #D8D2C6; background: #fff; }
+
+    /* Top Announcement Strip */
+    .topbar {
+      background: var(--burgundy);
+      color: #F4EDE4;
+      font-size: 11.5px;
+      text-align: center;
+      padding: 7px 16px;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    /* Variant A: Deep Emerald Luxury Header (Recommended) */
+    .header-emerald {
+      background: var(--emerald);
+      color: var(--ivory);
+      border-bottom: 2px solid var(--gold);
+      padding: 0 32px;
+    }
+    .header-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 92px;
+      gap: 20px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 400;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      opacity: 0.9;
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      opacity: 1;
+      border-bottom-color: var(--gold);
+      color: var(--gold-soft);
+    }
+    .header-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 18px;
+      font-size: 12.5px;
+      align-items: center;
+    }
+    .lang-pill {
+      border: 1px solid var(--gold);
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--gold-soft);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.08em;
+    }
+
+    /* PURE TEXT WORDMARKS */
+    .wordmark-center {
+      text-align: center;
+      padding: 12px 24px;
+      position: relative;
+    }
+    .wm-en {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      direction: ltr;
+      display: block;
+      line-height: 1.1;
+      padding-left: 0.28em; /* visual centering */
+    }
+    .wm-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px 0 4px;
+    }
+    .wm-rule span.line {
+      height: 1px;
+      width: 44px;
+      background: linear-gradient(to left, var(--gold), transparent);
+    }
+    .wm-rule span.line.alt {
+      background: linear-gradient(to right, var(--gold), transparent);
+    }
+    .wm-rule span.diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--burgundy);
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+    .wm-fa {
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #EAE2D3;
+      display: block;
+    }
+
+    /* Variant B: Warm Ivory Editorial Header */
+    .header-ivory {
+      background: var(--ivory);
+      color: var(--emerald);
+      border-bottom: 1px solid #C9C1B2;
+      padding: 0 32px;
+    }
+    .header-ivory .wm-en {
+      color: var(--emerald);
+      font-size: 29px;
+      font-weight: 600;
+    }
+    .header-ivory .wm-fa {
+      color: var(--burgundy);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .header-ivory .lang-pill {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .header-ivory .nav-links a:hover {
+      color: var(--burgundy);
+      border-bottom-color: var(--burgundy);
+    }
+
+    /* Subnav strip for Variant A */
+    .subnav {
+      border-top: 1px solid rgba(176, 147, 98, 0.25);
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      padding: 10px 0;
+      font-size: 12.5px;
+      color: #E4DCCE;
+    }
+    .subnav .wholesale {
+      color: var(--gold-soft);
+      border-bottom: 1px solid var(--burgundy);
+      padding-bottom: 1px;
+    }
+
+    /* Variant C: Standalone Minimal Heritage Lockup (No nav) */
+    .standalone-box {
+      background: var(--emerald-deep);
+      padding: 52px 24px;
+      text-align: center;
+      border-bottom: 3px solid var(--burgundy);
+    }
+    .standalone-frame {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      padding: 22px 54px;
+      position: relative;
+      outline: 1px solid var(--burgundy);
+      outline-offset: -6px;
+    }
+    .standalone-en {
+      font-family: 'Cinzel', serif;
+      font-size: 38px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      color: var(--gold);
+      direction: ltr;
+      padding-left: 0.34em;
+      line-height: 1.15;
+    }
+    .standalone-sub {
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 13px;
+      color: #EDE5D7;
+      margin-top: 8px;
+      letter-spacing: 0.08em;
+    }
+    .standalone-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.38em;
+      color: var(--gold-soft);
+      opacity: 0.85;
+      margin-top: 10px;
+      direction: ltr;
+      padding-left: 0.38em;
+    }
+
+    .notes {
+      background: #fff;
+      border: 1px solid #D8D2C6;
+      border-right: 3px solid var(--burgundy);
+      padding: 18px 22px;
+      font-size: 13.5px;
+      color: #333;
+    }
+    .notes ul { padding-right: 18px; margin-top: 8px; }
+    .notes li { margin-bottom: 6px; }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      vertical-align: middle;
+      margin-left: 4px;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="intro">
+      <h1>پیش‌نمایش هدر متنی (بدون عکس) برند مستر شاپ — MR-SHOPE</h1>
+      <p>دقیقاً هم‌رنگ و هم‌هویت با لوگوی انتخاب‌شده (طرح ۱) ذخیره شده در پروژه.</p>
+    </div>
+
+    <!-- Variant A -->
+    <div class="label">حالت ۱ (پیشنهاد اصلی): هدر سبز زمردی تیره با عنوان طلایی مات و زیرخط زرشکی</div>
+    <div class="variant">
+      <div class="topbar">ارسال رایگان سفارش‌های بالای ۲ میلیون تومان | فروش عمده ویژه مغازه‌داران با شرایط چک صیادی</div>
+      <header class="header-emerald">
+        <div class="header-row">
+          <ul class="nav-links">
+            <li><a href="#">مردانه</a></li>
+            <li><a href="#">زنانه</a></li>
+            <li><a href="#">بچگانه</a></li>
+            <li><a href="#">نوزادی</a></li>
+          </ul>
+
+          <div class="wordmark-center">
+            <span class="wm-en">MR-SHOPE</span>
+            <div class="wm-rule">
+              <span class="line"></span>
+              <span class="diamond"></span>
+              <span class="line alt"></span>
+            </div>
+            <span class="wm-fa">مستر شاپ &nbsp;·&nbsp; خانه مد و دوخت</span>
+          </div>
+
+          <div class="header-actions">
+            <span class="lang-pill">FA · EN · AR · 中文</span>
+            <span>ورود / ثبت‌نام</span>
+            <span>سبد خرید (۰)</span>
+          </div>
+        </div>
+        <div class="subnav">
+          <span>کالکشن جدید</span>
+          <span>کت و شلوار</span>
+          <span>کت و دامن</span>
+          <span>راهنمای سن و قد</span>
+          <span class="wholesale">پرتال خرید عمده (B2B)</span>
+        </div>
+      </header>
+    </div>
+
+    <!-- Variant B -->
+    <div class="label">حالت ۲: هدر روشن عاجی (مینیمال و بسیار شیک برای صفحات فروشگاه)</div>
+    <div class="variant">
+      <header class="header-ivory">
+        <div class="header-row">
+          <ul class="nav-links">
+            <li><a href="#">مردانه</a></li>
+            <li><a href="#">زنانه</a></li>
+            <li><a href="#">بچگانه</a></li>
+            <li><a href="#">نوزادی</a></li>
+          </ul>
+
+          <div class="wordmark-center">
+            <span class="wm-en">MR-SHOPE</span>
+            <div class="wm-rule">
+              <span class="line"></span>
+              <span class="diamond"></span>
+              <span class="line alt"></span>
+            </div>
+            <span class="wm-fa">مستر شاپ &nbsp;·&nbsp; اصالت در دوخت</span>
+          </div>
+
+          <div class="header-actions">
+            <span class="lang-pill">FA</span>
+            <span>جستجو</span>
+            <span>سبد خرید (۰)</span>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Variant C -->
+    <div class="label">حالت ۳: نمای نزدیک خودِ عنوان متنی برند (فقط متن — بدون تصویر)</div>
+    <div class="variant">
+      <div class="standalone-box">
+        <div class="standalone-frame">
+          <div class="standalone-en">MR-SHOPE</div>
+          <div class="wm-rule" style="margin: 10px 0;">
+            <span class="line" style="width: 72px;"></span>
+            <span class="diamond" style="width: 6px; height: 6px;"></span>
+            <span class="line alt" style="width: 72px;"></span>
+          </div>
+          <div class="standalone-sub">مستر شاپ &nbsp;|&nbsp; خانه مد و دوخت</div>
+          <div class="standalone-tag">HERITAGE TAILORING &amp; APPAREL</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <strong>مشخصات دقیق رنگ و فونت برای اجرای واقعی در سایت:</strong>
+      <ul>
+        <li><span class="swatch" style="background:#16302B"></span><strong>سبز زمردی تیره:</strong> <code>#16302B</code> (رنگ اصلی برند و هدر)</li>
+        <li><span class="swatch" style="background:#B09362"></span><strong>طلایی شامپاینی مات:</strong> <code>#B09362</code> (عنوان اصلی و خطوط ظریف)</li>
+        <li><span class="swatch" style="background:#5C1A1B"></span><strong>زرشکی شرابی تیره:</strong> <code>#5C1A1B</code> (نوار اطلاع‌رسانی بالا، الماس کوچک وسط خط و تأکید بخش عمده)</li>
+        <li><span class="swatch" style="background:#FAF8F5"></span><strong>عاجی روشن:</strong> <code>#FAF8F5</code> (پس‌زمینه صفحات برای دیده شدن بهتر رنگ لباس‌ها)</li>
+        <li><strong>فونت‌ها:</strong> انگلیسی <code>Cinzel</code> (سریف لوکس اروپایی با فاصله حروف باز) + فارسی <code>Vazirmatn</code></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
