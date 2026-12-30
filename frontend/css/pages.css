@@ -19,28 +19,30 @@
   align-items: center;
   gap: 10px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--emerald);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
-.hero-copy h1 { font-size: clamp(28px, 3.8vw, 46px); line-height: 1.25; margin-bottom: 16px; font-weight: 800; }
+.hero-copy h1 { font-size: clamp(28px, 3.8vw, 46px); line-height: 1.25; margin-bottom: 18px; font-weight: 800; }
 .hero-copy h1 em { font-style: normal; color: var(--emerald); }
-.hero-copy p { font-size: 14.5px; color: var(--muted); max-width: 520px; margin-bottom: 28px; }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-copy p { font-size: 15px; color: var(--muted); max-width: 520px; margin-bottom: 30px; line-height: 1.7; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 40px;
-  padding-top: 22px;
+  margin-top: 44px;
+  padding-top: 24px;
   border-top: 1px solid var(--line);
   gap: 16px;
 }
-.hero-metrics strong { font-size: 20px; color: var(--emerald); display: block; }
-.hero-metrics span { font-size: 11.5px; color: var(--muted); }
+.hero-metrics strong { font-size: 22px; color: var(--emerald); display: block; font-weight: 800; }
+.hero-metrics span { font-size: 12px; color: var(--muted); }
 
 .hero-visual {
-  background: var(--surface);
+  background: linear-gradient(135deg, #F9F6F0 0%, #EDE6D8 100%);
   padding: 36px;
   display: grid;
   grid-template-rows: 1fr auto;
@@ -100,14 +102,15 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: background 0.16s;
+  transition: all 0.2s ease;
 }
 .cat-card:last-child { border-inline-end: none; }
-.cat-card:hover { background: var(--surface); border-top: 2px solid var(--emerald); }
+.cat-card:hover { background: #FFFFFF; border-top: 3px solid var(--emerald); transform: translateY(-4px); box-shadow: 0 12px 24px rgba(22,48,43,0.08); }
 .cat-num { font-family: var(--font-brand); font-size: 12px; color: var(--gold); letter-spacing: 0.14em; }
 .cat-card h3 { font-size: 17px; margin: 10px 0 4px; color: var(--ink); }
 .cat-card p { font-size: 12px; color: var(--muted); }
-.cat-more { font-size: 12px; font-weight: 600; color: var(--emerald); margin-top: 12px; }
+.cat-more { font-size: 12px; font-weight: 700; color: var(--emerald); margin-top: 12px; transition: all 0.2s ease; }
+.cat-card:hover .cat-more { letter-spacing: 0.05em; }
 
 /* Ecosystem Integration Strip */
 .eco-strip {

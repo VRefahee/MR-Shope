@@ -310,7 +310,7 @@
 }
 .section-link:hover { color: var(--burgundy); border-bottom-color: var(--burgundy); }
 
-/* Product Grid & Cards — Tailored Boutique Cards with Subtle Gap & Softened Corners */
+/* Product Grid & Cards — Attractive Boutique Cards */
 .prod-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -318,72 +318,74 @@
   border: none;
 }
 .prod-card {
-  background: #F9F6F0;
-  border: 1px solid #D8CEBC;
-  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: 1px solid #E8E2D6;
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 3px 12px rgba(22, 48, 43, 0.04);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.28s ease,
-              background 0.28s ease;
+  box-shadow: 0 2px 8px rgba(22, 48, 43, 0.06);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              background 0.3s ease;
 }
 .prod-card:hover {
-  background: #FCFBF8;
+  background: #FAF8F4;
   border-color: #B09362;
-  transform: translateY(-5px);
-  box-shadow: 0 16px 34px rgba(22, 48, 43, 0.13);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(22, 48, 43, 0.10);
 }
 .prod-visual {
   aspect-ratio: 3 / 4;
-  background: var(--surface);
+  background: linear-gradient(135deg, #F9F6F0 0%, #EDE6D8 100%);
   border-bottom: 1px solid #E2D9C9;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 0;
   overflow: hidden;
 }
 .prod-visual::after {
   content: "";
   position: absolute;
-  bottom: 0;
   inset-inline-start: 0;
-  width: 0;
+  bottom: 0;
+  width: 100%;
   height: 2px;
-  background: #B09362;
-  transition: width 0.35s ease;
+  background: linear-gradient(to right, #16302B, #B09362);
+  transform: scaleX(0);
+  transform-origin: inset-inline-start;
+  transition: transform 0.35s ease;
   z-index: 3;
 }
 .prod-card:hover .prod-visual::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 .prod-photo-link {
   display: block;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .prod-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  border-radius: 4px;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .prod-card:hover .prod-photo {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 .garment-frame {
   width: 100%;
   height: 100%;
   border: 1px solid rgba(176, 147, 98, 0.25);
-  border-radius: 4px;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -416,36 +418,40 @@
 
 .prod-badges {
   position: absolute;
-  top: 20px;
-  inset-inline-start: 20px;
+  top: 16px;
+  inset-inline-start: 16px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
   align-items: flex-start;
-  z-index: 2;
+  z-index: 4;
 }
 .prod-badges .badge {
-  border-radius: 3px;
-  font-size: 10.5px;
-  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
 }
 .prod-wish-btn {
   position: absolute;
-  top: 20px;
-  inset-inline-end: 20px;
-  width: 30px;
-  height: 30px;
-  background: rgba(252, 251, 248, 0.92);
+  top: 16px;
+  inset-inline-end: 16px;
+  width: 34px;
+  height: 34px;
+  background: #FFFFFF;
   border: 1px solid #CFC3AE;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  z-index: 2;
+  font-size: 15px;
+  z-index: 4;
   transition: all 0.2s ease;
 }
-.prod-wish-btn:hover { border-color: var(--burgundy); color: var(--burgundy); }
+.prod-wish-btn:hover { border-color: var(--burgundy); color: var(--burgundy); transform: scale(1.1); }
 .prod-wish-btn.active { background: var(--burgundy); border-color: var(--burgundy); color: #FFFFFF; }
 
 .prod-body {
@@ -454,46 +460,51 @@
   flex-direction: column;
   flex: 1;
 }
-.prod-cat { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.prod-cat { font-size: 10.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
 .prod-title {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   line-height: 1.5;
   transition: color 0.2s ease;
 }
 .prod-card:hover .prod-title { color: var(--emerald); }
-.swatches { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.swatches { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
 .swatch {
-  width: 13px;
-  height: 13px;
-  border: 1px solid rgba(0,0,0,0.22);
-  border-radius: 2px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0,0,0,0.12);
+  border-radius: 50%;
   display: inline-block;
+  transition: transform 0.2s, border-color 0.2s;
 }
-.prod-meta { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+.swatch:hover { transform: scale(1.25); border-color: var(--emerald); }
+.prod-meta { font-size: 11px; color: var(--muted); margin-bottom: 12px; font-weight: 500; }
 .prod-footer {
   margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #E2D9C9;
+  padding-top: 14px;
+  border-top: 1px solid #E8E2D6;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 8px;
 }
 .prod-card .btn-sm {
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   transition: all 0.22s ease;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 14px;
 }
 .prod-card:hover .btn-outline-emerald {
   background: var(--emerald);
   border-color: var(--emerald);
   color: #FFFFFF;
 }
-.price-old { font-size: 11px; color: var(--burgundy); text-decoration: line-through; display: block; }
-.price-now { font-size: 14.5px; font-weight: 700; color: var(--ink); }
-.price-unit { font-size: 11px; font-weight: 400; color: var(--muted); }
+.price-old { font-size: 10.5px; color: var(--burgundy); text-decoration: line-through; display: block; margin-bottom: 2px; font-weight: 600; }
+.price-now { font-size: 15px; font-weight: 800; color: var(--ink); }
+.price-unit { font-size: 11px; font-weight: 500; color: var(--muted); }
 
 /* Footer — Emerald Anchor */
 .site-footer {
